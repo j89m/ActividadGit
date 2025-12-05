@@ -49,24 +49,17 @@
 </div>
 
 <script>
-function calcularSuma() {
-    // Obtener los valores de los campos de entrada
-    var num1 = parseFloat(document.getElementById("num1").value);
-    var num2 = parseFloat(document.getElementById("num2").value);
+  function calcularSuma() {
+    // lo que ya tenga el examen
+  }
 
-    // Verificar si ambos valores son números
-    if (!isNaN(num1) && !isNaN(num2)) {
-        // Calcular la suma
-        var suma = num1 + num2;
-
-        // Mostrar el resultado en el elemento con id "resultado"
-        document.getElementById("resultado").innerHTML = "El resultado de la suma es: " + suma;
-    } else {
-        // Mostrar un mensaje de error si los valores no son números
-        document.getElementById("resultado").innerHTML = "Por favor, ingrese dos números válidos.";
-    }
-}
+  function calcularResta() {
+    var n1 = parseFloat(document.getElementById("numero1").value);
+    var n2 = parseFloat(document.getElementById("numero2").value);
+    document.getElementById("resultado").value = n1 - n2;
+  }
 </script>
+
 
 </body>
 </html>
