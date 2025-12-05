@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Suma de dos números</title>
+    <title>Calculadora</title>
     <style>
         .container {
             text-align: center;
@@ -23,14 +23,13 @@
         .input-container input[type="text"] {
             width: 150px;
         }
-		
     </style>
 </head>
 <body>
 
 <div class="container">
     <div class="content">
-        <h2>Suma de dos números</h2>
+        <h2>Operaciones con dos números</h2>
 
         <form>
             <div class="input-container">
@@ -41,27 +40,34 @@
                 <label for="num2">Segundo número:</label>
                 <input type="text" id="num2">
             </div>
-            <input type="button" value="Calcular suma"  onclick="calcularSuma()">
+
+            <!-- Botones -->
+            <input type="button" value="Calcular suma" onclick="calcularSuma()">
+            <br><br>
+            <input type="button" value="Calcular resta" onclick="calcularResta()">
         </form>
 
-        <div id="resultado"></div>
+        <h3 id="resultado"></h3>
     </div>
 </div>
 
 <script>
-  function calcularSuma() {
-    // lo que ya tenga el examen
-  }
+    function calcularSuma() {
+        var n1 = parseFloat(document.getElementById("num1").value);
+        var n2 = parseFloat(document.getElementById("num2").value);
 
-  function calcularResta() {
-    var n1 = parseFloat(document.getElementById("numero1").value);
-    var n2 = parseFloat(document.getElementById("numero2").value);
-    document.getElementById("resultado").value = n1 - n2;
-  }
+        var resultado = n1 + n2;
+        document.getElementById("resultado").innerHTML = "Resultado: " + resultado;
+    }
+
+    function calcularResta() {
+        var n1 = parseFloat(document.getElementById("num1").value);
+        var n2 = parseFloat(document.getElementById("num2").value);
+
+        var resultado = n1 - n2;
+        document.getElementById("resultado").innerHTML = "Resultado: " + resultado;
+    }
 </script>
-
 
 </body>
 </html>
-
-
