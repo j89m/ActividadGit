@@ -23,6 +23,13 @@
         .input-container input[type="text"] {
             width: 150px;
         }
+        .boton {
+            padding: 8px 15px;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-right: 5px;
+        }
     </style>
 </head>
 <body>
@@ -41,15 +48,12 @@
                 <input type="text" id="num2">
             </div>
 
-            <!-- Botones -->
-            <input type="button" value="Calcular suma"
-       style="background-color: green;"
-       onclick="calcularSuma()">
+            <!-- Botones de operaciones -->
+            <input type="button" class="boton" value="Calcular suma" style="background-color: green;" onclick="calcularSuma()">
+            <input type="button" class="boton" value="Calcular resta" style="background-color: red;" onclick="calcularResta()">
 
-<input type="button" value="Calcular resta"
-       style="background-color: red;"
-       onclick="calcularResta()">
-
+            <!-- NUEVO: Botón multiplicación -->
+            <input type="button" class="boton" value="Calcular producto" style="background-color: orange;" onclick="calcularProducto()">
         </form>
 
         <h3 id="resultado"></h3>
@@ -70,6 +74,15 @@
         var n2 = parseFloat(document.getElementById("num2").value);
 
         var resultado = n1 - n2;
+        document.getElementById("resultado").innerHTML = "Resultado: " + resultado;
+    }
+
+    /* ⭐ NUEVO: Función para la multiplicación */
+    function calcularProducto() {
+        var n1 = parseFloat(document.getElementById("num1").value);
+        var n2 = parseFloat(document.getElementById("num2").value);
+
+        var resultado = n1 * n2;
         document.getElementById("resultado").innerHTML = "Resultado: " + resultado;
     }
 </script>
