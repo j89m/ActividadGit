@@ -48,12 +48,11 @@
                 <input type="text" id="num2">
             </div>
 
-            <!-- Botones de operaciones -->
+            <!-- Botones -->
             <input type="button" class="boton" value="Calcular suma" style="background-color: green;" onclick="calcularSuma()">
             <input type="button" class="boton" value="Calcular resta" style="background-color: red;" onclick="calcularResta()">
-
-            <!-- NUEVO: Botón multiplicación -->
             <input type="button" class="boton" value="Calcular producto" style="background-color: orange;" onclick="calcularProducto()">
+            <input type="button" class="boton" value="Calcular cociente" style="background-color: blue;" onclick="calcularCociente()">
         </form>
 
         <h3 id="resultado"></h3>
@@ -61,29 +60,41 @@
 </div>
 
 <script>
+    /* SUMA */
     function calcularSuma() {
         var n1 = parseFloat(document.getElementById("num1").value);
         var n2 = parseFloat(document.getElementById("num2").value);
-
         var resultado = n1 + n2;
         document.getElementById("resultado").innerHTML = "Resultado: " + resultado;
     }
 
+    /* RESTA */
     function calcularResta() {
         var n1 = parseFloat(document.getElementById("num1").value);
         var n2 = parseFloat(document.getElementById("num2").value);
-
         var resultado = n1 - n2;
         document.getElementById("resultado").innerHTML = "Resultado: " + resultado;
     }
 
-    /* ⭐ NUEVO: Función para la multiplicación */
+    /* MULTIPLICACIÓN */
     function calcularProducto() {
         var n1 = parseFloat(document.getElementById("num1").value);
         var n2 = parseFloat(document.getElementById("num2").value);
-
         var resultado = n1 * n2;
         document.getElementById("resultado").innerHTML = "Resultado: " + resultado;
+    }
+
+    /* DIVISIÓN */
+    function calcularCociente() {
+        var n1 = parseFloat(document.getElementById("num1").value);
+        var n2 = parseFloat(document.getElementById("num2").value);
+
+        if (n2 === 0) {
+            document.getElementById("resultado").innerHTML = "No se puede dividir entre 0";
+        } else {
+            var resultado = n1 / n2;
+            document.getElementById("resultado").innerHTML = "Resultado: " + resultado;
+        }
     }
 </script>
 
